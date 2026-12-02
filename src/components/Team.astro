@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import giovanna from "../assets/img/team/giovanna-cirella.webp";
+import annarosa from "../assets/img/team/annarosa-miranda.webp";
+import antonio from "../assets/img/team/antonio-esposito.webp";
+import mattia from "../assets/img/team/mattia-cardillo.webp";
+import group from "../assets/img/team/team-vision-ark.webp";
+
+const members = [
+  { name: "Giovanna Cirella", role: "Architetto", image: giovanna },
+  { name: "Annarosa Miranda", role: "Interior designer", image: annarosa },
+  { name: "Antonio Esposito", role: "Renderista", image: antonio },
+  { name: "Mattia Cardillo", role: "Geometra e capocantiere", image: mattia },
+];
+---
+
+<section class="section team" id="team" aria-labelledby="team-title">
+  <div class="shell team__layout">
+    <div>
+      <div class="head">
+        <h2 class="head__title" id="team-title">Il team</h2>
+        <p class="head__note">
+          Progettiamo gli spazi, li raccontiamo con i render e seguiamo i lavori in cantiere.
+        </p>
+      </div>
+
+      <Image
+        class="team__group"
+        src={group}
+        alt="Da sinistra: Mattia Cardillo, Antonio Esposito, Giovanna Cirella e Annarosa Miranda."
+        widths={[480, 768, 1024, 1536]}
+        sizes="(min-width: 84rem) 42rem, (min-width: 60rem) 51vw, 92vw"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <ul class="team__members" role="list">
+      {
+        members.map(({ name, role, image }) => (
+          <li class="team__member">
+            <Image
+              class="team__portrait"
+              src={image}
+              alt=""
+              widths={[192, 320, 480, 768]}
+              sizes="(min-width: 84rem) 15.5rem, (min-width: 60rem) 19vw, 44vw"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="team__caption">
+              <h3 class="team__name">{name}</h3>
+              <p class="team__role">{role}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team__layout {
+    display: grid;
+    gap: clamp(var(--space-xl), 4vw, var(--space-3xl));
+  }
+
+  .team__group,
+  .team__portrait {
+    width: 100%;
+    height: auto;
+    background: var(--color-paper-3);
+  }
+
+  .team__group {
+    border-block-start: var(--rule-slab) solid var(--color-accent);
+  }
+
+  .team__members {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(var(--space-sm), 2vw, var(--space-lg));
+  }
+
+  .team__member {
+    border-block-end: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .team__caption {
+    padding-block: var(--space-xs) var(--space-sm);
+  }
+
+  .team__name {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-base), 1.4vw + 0.3rem, var(--text-md));
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .team__role {
+    margin-block-start: var(--space-2xs);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  @media (width >= 60rem) {
+    .team__layout {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>
